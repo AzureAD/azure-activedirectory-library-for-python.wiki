@@ -1,27 +1,17 @@
 ### Getting started with ADAL Python
 - [Home](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki)
-- [ADAL Basics](ADAL-basics)
-- [Register your app with AAD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications)
-- [SSO](sso)
-
-### Configure, build, and test
-- [Build in Gradle](build-in-gradle)
-- [Build in Maven](Maven)
-- [Running tests](Running-Tests)
-- [Fiddler](How-to-listen-to-httpUrlConnection-in-browser-app-from-Fiddler)
+- [[ADAL Basics]]
+- [[Register your app with AAD|Register your application with Azure Active Directory]]
 
 ### Advanced topics
-- [Error Handling]()
-- [Auth Telemetry](Telemetry)
-- [Logging](Logging)
+- [[Error Handling]]
+- [[Logging]]
 
 ### FAQ & Common Issues
-- [FAQS]()
+- [[FAQS]]
 
-### News
-- [Releases]()
-
-### Other resources
-- [ADAL Reference Documentation]()
-- [Code Sample]()
+### Other (external) resources
+- [Release Notes](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases)
+- [[ADAL Reference Documentation]]
+- [Code Sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/tree/dev/sample)
 - [Azure AD Developer guide](https://aka.ms/aaddev)
