@@ -2,6 +2,7 @@
 - [Home](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki)
 - [[ADAL Basics]]
 - [[Register your app with AAD|Register your application with Azure Active Directory]]
+- [[Genrate certificate and private key for client credentials flow|Steps to generate certificate and private key file]]
 
 ### Advanced topics
 - [[Error Handling]]
