@@ -1,18 +1,19 @@
 ### Getting started with ADAL Python
 - [Home](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki)
-- [[ADAL Basics]]
-- [[Register your app with AAD|Register your application with Azure Active Directory]]
-- [[Generate certificate and private key for client credentials flow|Steps to generate certificate and private key file]]
+- [ADAL Basics](ADAL-basics)
+- [Register your app with AAD](Register-your-app)
+- [Configure AuthenticationContext](Authentication-context)
+- [Acquire tokens](Acquire-tokens)
 
 ### Advanced topics
-- [[Error Handling]]
-- [[Logging]]
+- [Generate certificate and private key for client credentials flow](Steps-to-generate-certificate-and-private-key-file)
+- [Logging](Logging)
 
 ### FAQ & Common Issues
-- [[FAQS]]
+- [FAQS](FAQ)
 
 ### Other (external) resources
 - [Release Notes](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases)
-- [[ADAL Reference Documentation]]
-- [Code Sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/tree/dev/sample)
+- [ADAL Reference Documentation]()
+- [Code Sample](https://github.com/Azure-Samples/active-directory-python-webapp-graphapi)
 - [Azure AD Developer guide](https://aka.ms/aaddev)
