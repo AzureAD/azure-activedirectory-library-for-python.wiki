@@ -5,14 +5,14 @@ There are many ways of acquiring a token. Some require user interaction while ot
 ### Public client applications:
 
 - Will often acquire token interactively, having the user sign-in.
-- It's also possible (but not recommended) to [get a token with a username and password](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquiring-Tokens-with-username-and-password)
-- Finally, for applications running on devices which don't have a web browser, it's possible to acquire a token through the [device code](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Device-Code) mechanism, which provides the user with a URL and a code. The user goes to a web browser on another device, enters the code and signs-in, and then Azure AD returns back a token to the browser-less device.
+- It's also possible (but not recommended) to [get a token with a username and password](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/Acquiring-Tokens-with-username-and-password)
+- Finally, for applications running on devices which don't have a web browser, it's possible to acquire a token through the [device code](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/Device-Code) mechanism, which provides the user with a URL and a code. The user goes to a web browser on another device, enters the code and signs-in, and then Azure AD returns back a token to the browser-less device.
 
 ### Confidential client applications:
 
-- To acquire token **as the application itself** and not for a user, use [client credentials]((https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/ClientCredentials) flow. For example, in apps which process users in batches and not a particular user such as in synching tools.
-- In the case of Web Apps or Web APIs **calling another downstream Web API in the name of the user**, use the [On Behalf Of flow](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Service-to-service-calls-on-behalf-of-the-user) to acquire a token based on some user assertion (SAML for instance, or a JWT token).
-- **For Web apps in the name of a user**, acquire tokens by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquiring-tokens-with-authorization-codes) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an application which lets the user sign-in with Open ID Connect, and then wants to access Web APIs for this particular user.
+- To acquire token **as the application itself** and not for a user, use [client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/Client-credentials) flow. For example, in apps which process users in batches and not a particular user such as in synching tools.
+- In the case of Web Apps or Web APIs **calling another downstream Web API in the name of the user**, use the [On Behalf Of flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-protocols-oauth-on-behalf-of) to acquire a token based on some user assertion (SAML for instance, or a JWT token). This is currently not supported in ADAL Python.
+- **For Web apps in the name of a user**, acquire tokens by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/Acquiring-tokens-with-authorization-codes) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an application which lets the user sign-in with Open ID Connect, and then wants to access Web APIs for this particular user.
 
 ## ADAL Python APIs for corresponding flows
 
@@ -65,7 +65,7 @@ token = context.acquire_token_with_client_certificate(resource, client_id, certi
 
 Here is a full [sample](sample/certificate_credentials_sample.py).
 
-#### On-Behalf-Of User
+#### Service to service on-behalf-of user
 
 This flow is not yet supported in the ADAL Python library.
 
@@ -103,9 +103,9 @@ The acquire token methods for the different flows might require any of the follo
 
 * ​The `user_code` is the code returned for the device code request which the user has to enter when visiting the URL in another device to verify
 
-* The `certificate` is the pem encoded certificate private key. See [here](Steps-to-generate-certificate-and-private-key-file) for more details.
+* The `certificate` is the pem encoded certificate private key. See [here](Client-credentials) for more details.
 
-* The `thumbprint` is a hex encoded thumbprint of the certificate. See [here](Steps-to-generate-certificate-and-private-key-file) for more details.
+* The `thumbprint` is a hex encoded thumbprint of the certificate. See [here](Client-credentials) for more details.
 
 * The `refresh_token` is the token used to refresh the AAD session and exchange for a renewed access token.
 

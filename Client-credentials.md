@@ -1,3 +1,17 @@
+There are two types of client credentials in ADAL Python:
+
+- Application Secrets
+- Certificates
+
+### Client Credentials with application secret
+
+During the registration of a the confidential client application with Azure AD, a client secret is generated (a kind of application password). When the client wants to acquire a token in its own name it will need to call the `acquire_token_with_client_credentials` method and pass in the parameters `client_id` and `client_secret`.
+
+
+### Client Credentials with certificate
+
+In this case, when the application is registered with Azure AD, it uploads the public key of a certificate. When it wants to acquire a token, the client application will need to call the `acquire_token_with_client_certificate` method by passing the parameters `client_id`, `certificate` and `thumbprint`.
+
 Steps to generate certificate and private key to be used when implementing the client credential flow are as follows:
 
 1. Generate a key:
@@ -17,8 +31,8 @@ Steps to generate certificate and private key to be used when implementing the c
 5. Now you can create the credential for the client credential flow using certificate in ADAL Python as follows:
 ```python
 client_credentials = {
-    "clientId": <your app id>,
+    "client_id": <your app id>,
     "thumbprint": <thumbprint of cert file>,
-    "privateKeyFile": <key file name>
+    "certificate": <key file name>
  }
 ```
