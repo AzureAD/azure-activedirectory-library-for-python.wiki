@@ -5,4 +5,4 @@ Requests for the authorization codes are delegated to the developer. To understa
 
 Upon receiving an authorization code, the `acquire_token_with_authorization_code` method can be called to request a token. To see how to integrate the Authentication code flow into a web application, see this [Python web application sample](https://github.com/Azure-Samples/active-directory-python-webapp-graphapi)
 
-Currently, ADAL Python does not support the authorization code flow for public clients.
+The `acquire_token_with_authorization_code` method can be used for both confidential and public clients.The sample mentioned above uses this method to acquire a token for a confidential client. For a public client, you would not need a client secret as client secrets cannot be reliably stored on devices.
