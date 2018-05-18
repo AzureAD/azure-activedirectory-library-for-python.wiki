@@ -6,7 +6,7 @@
 - [Acquire tokens](Acquire-tokens)
 
 ### Advanced topics
-- [Generate certificate and private key for client credentials flow](Steps-to-generate-certificate-and-private-key-file)
+- [Generate certificate and private key for client credentials flow](Client-credentials)
 - [Logging](Logging)
 
 ### FAQ & Common Issues
@@ -14,6 +14,6 @@
 
 ### Other (external) resources
 - [Release Notes](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases)
-- [ADAL Reference Documentation]()
+- [ADAL Reference Documentation](http://adal-python.readthedocs.io/en/latest/)
 - [Code Sample](https://github.com/Azure-Samples/active-directory-python-webapp-graphapi)
 - [Azure AD Developer guide](https://aka.ms/aaddev)

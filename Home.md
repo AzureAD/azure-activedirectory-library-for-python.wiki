@@ -15,8 +15,6 @@ For details about the general Azure AD concepts please refer [https://aka.ms/aad
 
 4. Learn more about the ways to [acquire a token](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/Acquire-tokens) using ADAL Python.
 
-5. Follow [best practices for a robust enterprise ready application](Best-Practices-for-a-robust-enterprise-ready-application).
+5. Refer [FAQ](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/FAQ) for common issues and known bugs.
 
-6. Refer [FAQ](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/FAQ) for common issues and known bugs.
-
-7. Track new features and changes in ADAL Python under [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases).
+6. Track new features and changes in ADAL Python under [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases).
