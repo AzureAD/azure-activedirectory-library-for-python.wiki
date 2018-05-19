@@ -44,7 +44,7 @@ Here are the steps to get started with ADAL Python:
     auth_context = AuthenticationContext("https://login.microsoftonline.com/contoso.onmicrosoft.com", api_version=None)
     ```
 
-2. Use the authentication context instance to acquire tokens. ADAL Python provides different methods to acquire tokens based on your application type. Refer the [acquire tokens]() section for the appropriate method for your implementation.
+2. Use the authentication context instance to acquire tokens. ADAL Python provides different methods to acquire tokens based on your application type. Refer the [acquire tokens](Acquire-tokens) section for the appropriate method for your implementation.
 
 3. Use the acquired token as a bearer token in the call to the web API.
 
