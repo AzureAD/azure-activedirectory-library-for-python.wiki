@@ -32,6 +32,9 @@ Follow these steps based on your platform for a smooth installation:
 
   Next, run `python setup.py install`
 
+### Http tracing/proxy
+If you need to bypass self-signed certificates, turn on the environment variable of `ADAL_PYTHON_SSL_NO_VERIFY`
+
 ### Usage
 
 Here are the steps to get started with ADAL Python:
@@ -56,3 +59,4 @@ Here are the steps to get started with ADAL Python:
     ```
 
 You can also refer this full [sample of a web app](https://github.com/Azure-Samples/active-directory-python-webapp-graphapi) using ADAL Python to authenticate users and get tokens for the [MS Graph](https://graph.microsoft.io/) API.
+
