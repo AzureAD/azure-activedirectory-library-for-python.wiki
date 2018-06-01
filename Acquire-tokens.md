@@ -22,72 +22,51 @@ These methods return a dict which includes the access token and refresh token.
 
 #### Device Code flow
 
-```Python
-user_code = context.acquire_user_code(resource, client_id)
-token = context.acquire_token_with_device_code(resource, user_code, client_id)
-```
-Here is a full [sample](sample/device_code_sample.py).
+The library provides the `acquire_user_code` method to obtain the [device code](https://github.com/AzureAD/azure-activedirectory-library-for-python/wiki/Device-Code) and the `acquire_token_with_device_code` method to get the token using the device code.
+
+You can find the code snippet of the usage in this [sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/sample/device_code_sample.py#L53-L58).
 
 #### User-Name Password flow
 
-```python
-token = context.acquire_token_with_username_password(resource, username, password, client_id)
-```
+The library provides the [acquire_token_with_username_password](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/adal/authentication_context.py#L147) method to get the token using the username and password of a user.
 
 #### Authorization Code Flow
 
-```Python
-token = context.acquire_token_with_authorization_code(code, redirect_uri, resource, client_id)
-```
+The library provides the [acquire_token_with_authorization_code](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/adal/authentication_context.py#L181-L183) method for public clients to get the token using the authorization code.
 
 ### Confidential Client flows:
 
 #### Authorization Code Flow
 
-```Python
-token = context.acquire_token_with_authorization_code(code, redirect_uri, resource, client_id, client_secret)
-```
-Here is a full [sample](sample/website_sample.py).
+The library provides the `acquire_token_with_authorization_code` method for confidential clients to get the token using the authorization code.
+
+You can find the code snippet of the usage in this [sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/sample/website_sample.py#L111-L119).
 
 #### Client Credential flow
 
-With client ID and secret
+*With client ID and secret*
 
-```Python
-token = context.acquire_token_with_client_credentials(resource, client_id, client_secret)
-```
+The library provides the `acquire_token_with_client_credentials` method to get the token using the client secrets.
 
-Here is a full [sample](sample/client_credentials_sample.py).
+You can find the code snippet of the usage in this [sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/sample/client_credentials_sample.py#L50-L59).
 
-With client certificate
+*With client certificate*
 
-```Python
-token = context.acquire_token_with_client_certificate(resource, client_id, certificate, thumbprint)
-```
+The library provides the `acquire_token_with_client_certificate` method to get the token using the client secrets.
 
-Here is a full [sample](sample/certificate_credentials_sample.py).
+You can find the code snippet of the usage in this [sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/sample/certificate_credentials_sample.py#L59-L68).
 
 #### Service to service on-behalf-of user
 
 This flow is not yet supported in the ADAL Python library.
 
 ## Token renewal
+
 ### Acquire Token using Refresh Tokens
 
-For public client:
+The library provides the `acquire_token_with_refresh_token` method for public and confidential clients to get the token using a refresh token.
 
-```Python
-token = context.acquire_token_with_refresh_token(refresh_token, client_id, resource)
-```
-
-For confidential client:
-Without the client_secret, you will get an `invalid_client` error.
-
-```Python
-token = context.acquire_token_with_refresh_token(refresh_token, client_id, resource, client_secret)
-```
-
-Here is a full [sample](sample/refresh_token_sample.py).
+You can find the code snippet of the usage in this [sample](https://github.com/AzureAD/azure-activedirectory-library-for-python/blob/dev/sample/refresh_token_sample.py#L51-L73).
 
 ### ADAL Python acquireToken parameters
 
@@ -113,7 +92,7 @@ The acquire token methods for the different flows might require any of the follo
 
 ## Using the token in API calls
 
-The tokens acquired through above methods can then be set as a bearer token in the headers of the request to protected APIs as follows:
+The tokens acquired through above methods can then be set as a bearer token in the headers of the request to protected APIs. For example:
 
 ```python
 SESSION = requests.Session()
