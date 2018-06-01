@@ -10,6 +10,6 @@ context = AuthenticationContext(authority_url, validate_authority=None, cache=No
 
 * `validate_authority` - ADAL will validate the given authority before sending requests if this flag is enabled. By default, this is set to true. It is recommended to validate authority when dynamically setting an authority value for requests.
 * `cache` - This allows you to set a custom token cache for this instance of the AuthenticationContext. If not set, the default token cache in ADAL is used.
-* `api_version` - This parameter will soon be deprecated and it is recommended to set the value as None for now. For historical reasons, the default value is used in the library which is 1.0.
+* `api_version` - This parameter is deprecated in [v1.0](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases/tag/1.0.0). For historical reasons, the default value in the library is None.
 * `timeout` - This is the time the library waits for response from the server before giving up. Set the value as a float, or a (connect timeout, read timeout) tuple.
 * `enable_pii` - By default, ADAL does not log any PII. You can set this to true to enable PII logging.
