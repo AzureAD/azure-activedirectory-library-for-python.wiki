@@ -8,6 +8,7 @@
 ### Advanced topics
 - [Generate certificate and private key for client credentials flow](Client-credentials)
 - [Logging](Logging)
+- [[Connect to Azure SQL Database]]
 
 ### FAQ & Common Issues
 - [FAQS](FAQ)
