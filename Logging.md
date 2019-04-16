@@ -1,14 +1,18 @@
-ADAL allows applications to perform logging for debugging purposes. The Logger is to be used as below:
 
-```python
-from adal import log as adal_logging
+#### How to disable ADAL Python logging?
 
-test_logger = adal_logging.Logger("TokenRequest", {'correlation_id':'12345'})
+Historically ADAL Python (up to 1.2.1) will emit some logs at INFO level.
+If you happen to also configure your Python script's root logger with INFO level,
+you will then see many ADAL Python internal logs, which may not be what you want.
 
-test_logger.warn("hello %(name)s", {"name": "John Doe"}, log_stack_trace=True)
-```
+In Python, the standard way to disable logs in an underlying library,
+is to explicitly configure their logger to a higher
+[level](https://docs.python.org/3.7/howto/logging.html#logging-levels).
+And, since ADAL Python uses a logger named `adal-python`,
+you can easily disable it by adding this at the early part of your Python script:
 
-The log level methods available are warn, info, debug, exception.
+    import logging
+    logging.getLogger("adal-python").setLevel(logging.WARN)  # Disable INFO and DEBUG
 
 #### Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 
