@@ -12,6 +12,7 @@
 
 ### FAQ & Common Issues
 - [FAQS](FAQ)
+- [FAQs from community](../issues?q=is%3Aissue+label%3Aquestion+sort%3Acomments-desc)
 
 ### Other (external) resources
 - [Release Notes](https://github.com/AzureAD/azure-activedirectory-library-for-python/releases)
