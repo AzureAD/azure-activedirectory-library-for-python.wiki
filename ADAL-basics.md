@@ -54,7 +54,7 @@ Here are the steps to get started with ADAL Python:
     ```python
     SESSION = requests.Session()
     token_response = auth_context.acquire_token_with_authorization_code(...)
-    SESSION.headers.update({'Authorization': "Bearer" + token_response['accessToken']})
+    SESSION.headers.update({'Authorization': "Bearer " + token_response['accessToken']})
     SESSION.get(api_endpoint).json()
     ```
 
